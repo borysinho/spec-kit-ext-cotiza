@@ -80,7 +80,8 @@ next-env.d.ts
 # Cotizaciones generadas (datos de usuario — no versionar)
 src/backend/data/quotes/
 # Spec del negocio en tiempo de ejecución (se genera/edita en vivo)
-src/backend/data/business-spec.md
+# Ubicación de las especificaciones del negocio (no versionar, se generan/actualizan en vivo)
+# src/backend/data/business-spec.md
 
 # PDFs exportados
 *.pdf
