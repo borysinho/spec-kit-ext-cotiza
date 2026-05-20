@@ -1,0 +1,130 @@
+# =============================================================
+# CotizaSpec — .gitignore
+# Backend: Python / FastAPI | Frontend: Next.js / TypeScript
+# =============================================================
+
+# ---------------------------
+# Variables de entorno y secretos
+# ---------------------------
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# ---------------------------
+# Python
+# ---------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# pytest / cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# mypy / pyright
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+
+# ---------------------------
+# Node.js / Next.js
+# ---------------------------
+node_modules/
+.pnp
+.pnp.js
+
+# Build de Next.js
+.next/
+out/
+
+# Cache
+.npm
+.eslintcache
+.parcel-cache
+.turbo
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------
+# Datos generados en runtime
+# ---------------------------
+# Cotizaciones generadas (datos de usuario — no versionar)
+src/backend/data/quotes/
+# Spec del negocio en tiempo de ejecución (se genera/edita en vivo)
+src/backend/data/business-spec.md
+
+# PDFs exportados
+*.pdf
+
+# ---------------------------
+# Logs
+# ---------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------------------------
+# Sistema operativo
+# ---------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------------------------
+# IDEs y editores
+# ---------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+
+# ---------------------------
+# Docker
+# ---------------------------
+.dockerignore
+
+# ---------------------------
+# Misc
+# ---------------------------
+.specify/specs/

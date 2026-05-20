@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proforma N° {{ quote.number }}-P</title>
+  <style>
+    :root { --primary: {{ spec.brand.primary_color }}; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 10pt;
+      color: #1a1a1a;
+      padding: 2cm 2.2cm;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .header .brand h1 { font-size: 17pt; color: var(--primary); font-weight: 700; }
+    .header .brand p { font-size: 8.5pt; color: #555; line-height: 1.5; }
+    .header .doc-info { text-align: right; }
+    .header .doc-info .doc-title { font-size: 14pt; font-weight: 700; color: var(--primary); }
+    .header .doc-info p { font-size: 8.5pt; color: #555; line-height: 1.7; }
+    .disclaimer {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      padding: 8px 12px;
+      font-size: 8pt;
+      color: #5d4037;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 8pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--primary);
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 3px; margin-bottom: 8px; margin-top: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 8px; }
+    thead tr { background: var(--primary); color: #fff; }
+    thead th { padding: 7px 8px; text-align: left; font-weight: 600; }
+    thead th.right { text-align: right; }
+    tbody tr:nth-child(even) { background: #f5f5f5; }
+    tbody td { padding: 6px 8px; }
+    tbody td.right { text-align: right; }
+    tbody td.center { text-align: center; }
+    .totals-wrapper { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .totals { width: 260px; }
+    .totals td { padding: 4px 8px; }
+    .totals td.label { color: #555; }
+    .totals td.amount { text-align: right; font-weight: 500; }
+    .totals tr.grand-total td {
+      font-size: 11pt; font-weight: 700; color: var(--primary);
+      border-top: 2px solid var(--primary); padding-top: 6px;
+    }
+    .advance-box {
+      background: #e8f5e9; border: 1px solid #66bb6a;
+      border-radius: 4px; padding: 8px 12px;
+      font-size: 9pt; color: #2e7d32; margin-top: 12px;
+    }
+    .terms { font-size: 8.5pt; color: #444; line-height: 1.6; white-space: pre-line; }
+    .footer {
+      margin-top: 28px; border-top: 1px solid #ccc; padding-top: 8px;
+      font-size: 7.5pt; color: #888; text-align: center; white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">
+      <h1>{{ spec.business_name }}</h1>
+      <p>{{ spec.address }}</p>
+      <p>Tel. {{ spec.phone }} · {{ spec.email }}</p>
+    </div>
+    <div class="doc-info">
+      <div class="doc-title">FACTURA PROFORMA</div>
+      <p>N° {{ quote.number }}-P</p>
+      <p><strong>Fecha:</strong> {{ quote.date }}</p>
+      <p><strong>NIT emisor:</strong> {{ spec.nit }}</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Este documento es referencial y <strong>no constituye factura oficial</strong>.
+    La factura se emite al concretar la operación conforme a normativa tributaria boliviana.
+  </div>
+
+  <div class="section-title">Datos del comprador</div>
+  <p style="font-size:9pt; line-height:1.8;">
+    <strong>Nombre / Razón social:</strong> {{ quote.client_name or "—" }}<br/>
+    <strong>NIT / CI:</strong> {{ quote.client_nit or "—" }}
+  </p>
+
+  <div class="section-title">Detalle de bienes o servicios</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Cód.</th>
+        <th>Descripción</th>
+        <th>Unidad</th>
+        <th class="right">Cantidad</th>
+        <th class="right">P. Unit. (Bs.)</th>
+        <th class="right">Importe (Bs.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in quote.line_items %}
+      <tr>
+        <td>{{ item.catalog_id }}</td>
+        <td>{{ item.name }}</td>
+        <td class="center">{{ item.unit }}</td>
+        <td class="right">{{ item.qty | int if item.qty == item.qty | int else "%.2f" | format(item.qty) }}</td>
+        <td class="right">{{ "%.2f" | format(item.unit_price) }}</td>
+        <td class="right">{{ "%.2f" | format(item.subtotal) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals-wrapper">
+    <div class="totals">
+      <table>
+        <tr>
+          <td class="label">Subtotal:</td>
+          <td class="amount">Bs. {{ "%.2f" | format(quote.subtotal_before_tax) }}</td>
+        </tr>
+        <tr>
+          <td class="label">IVA (13%):</td>
+          <td class="amount">Bs. {{ "%.2f" | format(quote.tax_amount) }}</td>
+        </tr>
+        <tr class="grand-total">
+          <td class="label">TOTAL PROFORMA:</td>
+          <td class="amount">Bs. {{ "%.2f" | format(quote.total) }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  {% if quote.advance_amount and quote.advance_amount > 0 %}
+  <div class="advance-box">
+    <strong>Anticipo requerido ({{ spec.discount_policy.advance_pct }}%):</strong>
+    Bs. {{ "%.2f" | format(quote.advance_amount) }}
+  </div>
+  {% endif %}
+
+  <div class="section-title">Condiciones de pago</div>
+  <div class="terms">{{ spec.payment_terms }}</div>
+
+  <div class="footer">{{ spec.brand.footer }}</div>
+
+</body>
+</html>
