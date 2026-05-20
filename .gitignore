@@ -127,4 +127,5 @@ Desktop.ini
 # ---------------------------
 # Misc
 # ---------------------------
-.specify/specs/
+# .specify/specs/ — descomenta para excluir la documentación de requisitos (Specify VSCode)
+# .specify/specs/
